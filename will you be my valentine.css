@@ -1,0 +1,146 @@
+/* GLOBAL */
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Pacifico', cursive;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+
+    background: linear-gradient(-45deg, #ff77b7, #c77dff, #ffb3ec, #9b5de5);
+    background-size: 400% 400%;
+    animation: romanticBG 20s ease infinite;
+}
+
+@keyframes romanticBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* CONTAINER */
+.container {
+    padding-top: 20vh;
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    20% { transform: scale(1.02); }
+    40% { transform: scale(1); }
+}
+
+/* NAME */
+.valentine-name {
+    font-size: 3rem;
+    animation: sparkle 3s infinite;
+}
+
+@keyframes sparkle {
+    0% { text-shadow: 0 0 5px #fff; }
+    50% { text-shadow: 0 0 25px #ffb3ec, 0 0 40px #c77dff; }
+    100% { text-shadow: 0 0 5px #fff; }
+}
+
+/* QUESTION */
+.question {
+    font-size: 1.5rem;
+    margin: 20px 0;
+}
+
+/* BUTTONS */
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    background: #ff4d8d;
+    color: white;
+    animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 5px #ff77b7; }
+    50% { box-shadow: 0 0 25px #c77dff; }
+    100% { box-shadow: 0 0 5px #ff77b7; }
+}
+
+/* LOVE LETTER */
+#loveLetter {
+    margin-top: 30px;
+    font-size: 1.2rem;
+    white-space: pre-line;
+}
+
+/* RING OVERLAY */
+#ringOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+    z-index: 9999;
+}
+
+#ringOverlay.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.ring-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ring {
+    font-size: 90px;
+    animation: ringRise 3s ease forwards, ringGlow 2s infinite alternate;
+}
+
+@keyframes ringRise {
+    from {
+        transform: translateY(100px) scale(0.5);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes ringGlow {
+    from { text-shadow: 0 0 10px #ffb3ec; }
+    to { text-shadow: 0 0 40px #ff77b7, 0 0 70px #c77dff; }
+}
+
+/* ENGRAVING */
+.engraving {
+    margin-top: -10px;
+    font-size: 22px;
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: engraveFade 2s ease forwards;
+    animation-delay: 2.5s;
+    text-shadow: 0 0 10px #ffb3ec;
+}
+
+@keyframes engraveFade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* HEART EFFECTS */
+@keyframes fadeHeart {
+    to { opacity: 0; transform: translateY(-20px); }
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
